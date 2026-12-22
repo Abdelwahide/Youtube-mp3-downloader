@@ -1,10 +1,10 @@
-# 🎵 YouTube → MP3 Downloader
+# YouTube → MP3 Downloader
 
 A modern web application (and CLI tool) built with **Python**, **Flask**, **yt-dlp**, and **FFmpeg** to extract and convert audio from YouTube videos into **MP3** files.
 
 ---
 
-## ✨ Features
+## Features
 
 - **Dark & responsive web UI** — quick URL input with *Paste* and *Clear* buttons
 - **Instant video preview** — fetches title, channel, duration, and thumbnail
@@ -17,7 +17,7 @@ A modern web application (and CLI tool) built with **Python**, **Flask**, **yt-d
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Backend:** Python 3.10+, Flask
 - **Extraction & JS solver:** `yt-dlp[default]` (`yt-dlp-ejs`) + `deno`
@@ -26,7 +26,7 @@ A modern web application (and CLI tool) built with **Python**, **Flask**, **yt-d
 
 ---
 
-## 🚀 Installation & Usage
+## Installation & Usage
 
 ### 1. Clone or download the repository
 
@@ -67,7 +67,7 @@ python downloader.py "https://www.youtube.com/watch?v=VIDEO_ID" "C:\My Music" 32
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 youtube-mp3-downloader/
@@ -81,7 +81,7 @@ youtube-mp3-downloader/
 
 ---
 
-## 🧪 Tests
+##  Tests
 
 ```bash
 python -m unittest test_app.py -v
@@ -89,6 +89,6 @@ python -m unittest test_app.py -v
 
 ---
 
-## ⚠️ Disclaimer
+##  Disclaimer
 
 This project is intended for educational purposes and **personal use only**. Please respect copyright laws and YouTube's Terms of Service.
