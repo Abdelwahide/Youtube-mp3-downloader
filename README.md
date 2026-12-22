@@ -1,2 +1,93 @@
-# Dowlaod-ytb-MP3
-Application web &amp; CLI Python (Flask + yt-dlp + FFmpeg) pour convertir et télécharger des vidéos YouTube en audio MP3 (128-320 kbps) avec lecteur intégré, barre de progression temps réel et gestion des cookies.
+# YouTube → MP3 Downloader
+
+A modern web application (and CLI tool) built with **Python**, **Flask**, **yt-dlp**, and **FFmpeg** to extract and convert audio from YouTube videos into **MP3** files.
+
+---
+
+## Features
+
+- **Dark & responsive web UI** — quick URL input with *Paste* and *Clear* buttons
+- **Instant video preview** — fetches title, channel, duration, and thumbnail
+- **Selectable audio quality** — `128`, `192`, `256`, or `320 kbps` with embedded ID3 metadata (`FFmpegMetadata`)
+- **Real-time progress tracking** — progress bar, download speed, estimated time remaining (ETA), and **Cancel** button
+- **Built-in player & library** — play audio directly in the browser (`<audio>`), download the MP3, and browse previously saved tracks
+- **YouTube authentication support** — import a Netscape `cookies.txt` file or select a browser (`Firefox`, `Edge`, `Chrome`, `Brave`)
+- **CLI mode** — run directly from the terminal for scripting and automation
+- **1-click Windows launcher** — `lancer.bat` automatically sets up/uses `.venv` and opens the browser
+
+---
+
+##  Tech Stack
+
+- **Backend:** Python 3.10+, Flask
+- **Extraction & JS solver:** `yt-dlp[default]` (`yt-dlp-ejs`) + `deno`
+- **Audio conversion:** FFmpeg & FFprobe (auto-installed locally via `install_ffmpeg.py`)
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+
+---
+
+##  Installation & Usage
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/youtube-mp3-downloader.git
+cd youtube-mp3-downloader
+```
+
+### 2. Install dependencies
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# Linux / macOS:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+python install_ffmpeg.py
+```
+
+### 3. Run the application
+
+- **Windows (1-click):** double-click `lancer.bat`
+- **Command line (Web UI):**
+  ```bash
+  python app.py --open-browser
+  ```
+  Then open **http://127.0.0.1:5000** in your browser.
+
+- **CLI mode only:**
+  ```bash
+  python downloader.py "https://www.youtube.com/watch?v=VIDEO_ID"
+  # Custom output folder and bitrate (128, 192, 256, 320):
+  python downloader.py "https://www.youtube.com/watch?v=VIDEO_ID" "C:\My Music" 320
+  ```
+
+---
+
+##  Project Structure
+
+```text
+youtube-mp3-downloader/
+├── app.py               # Flask server, REST API, and web interface
+├── downloader.py        # yt-dlp download & MP3 conversion engine (+ CLI)
+├── install_ffmpeg.py    # Automatic FFmpeg & FFprobe installer (Windows)
+├── lancer.bat           # Windows quick launcher (.venv + auto-open browser)
+├── requirements.txt     # Python dependencies (yt-dlp[default], deno, flask)
+└── test_app.py          # Unit and API test suite (unittest)
+```
+
+---
+
+##  Tests
+
+```bash
+python -m unittest test_app.py -v
+```
+
+---
+
+##  Disclaimer
+
+This project is intended for educational purposes and **personal use only**. Please respect copyright laws and YouTube's Terms of Service.
